@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Интерактивный квиз для определения научных новостей от псевдонауки. Пройди тест, проверь свои знания и поднимись в рейтинге!">
+    <meta name="keywords" content="квиз, наука, образование, критическое мышление, фейк-ньюс, новости">
+    <meta name="author" content="Science News Quiz">
+    <title>Научная ли это новость? | Интерактивный квиз</title>
+
+    <link rel="canonical" href="https://yourdomain.com/">
+    <meta name="theme-color" content="#0f766e">
+    <meta property="og:title" content="Научная ли это новость?">
+    <meta property="og:description" content="Определи научные новости от фейков. Проверь свои знания!">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://yourdomain.com/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Научная ли это новость?">
+    <meta name="twitter:description" content="Интерактивный квиз по критической оценке научных новостей">
+    
+    <!-- JSON-LD структурированные данные -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalWebApplication",
+      "name": "Научная ли это новость?",
+      "description": "Интерактивный квиз для определения научных новостей от псевдонауки и развития критического мышления",
+      "url": "https://yourdomain.com/",
+      "applicationCategory": "EducationalApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "RUB"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Science Education Platform"
+      },
+      "inLanguage": "ru",
+      "datePublished": "2025-12-15",
+      "creator": {
+        "@type": "Organization",
+        "name": "Science Education Platform",
+        "url": "https://yourdomain.com"
+      }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Quiz",
+      "name": "Научная ли это новость?",
+      "description": "Определи научные новости, псевдонауку и сомневающиеся новости в интерактивном квизе",
+      "numberOfQuestions": 12,
+      "quizType": "Knowledge",
+      "educationalLevel": "Secondary Education",
+      "inLanguage": "ru",
+      "url": "https://yourdomain.com/",
+      "learningResourceType": "Quiz"
+    }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --color-primary: #0f766e;
+            --color-primary-light: #14b8a6;
+            --color-primary-dark: #0d5850;
+            --color-success: #10b981;
+            --color-error: #ef4444;
+            --color-warning: #f59e0b;
+            --color-info: #0ea5e9;
+            --color-bg: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+            --color-surface: #ffffff;
+            --color-text: #0f172a;
+            --color-text-light: #64748b;
+            --color-border: #e2e8f0;
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--color-bg);
+            color: var(--color-text);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        h1 {
+            margin: 0 0 15px 0;
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            color: var(--color-text-light);
+            font-size: 18px;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: rgba(15, 118, 110, 0.1);
+            border-radius: 3px;
+            margin: 25px 0;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+            transition: width 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+            box-shadow: 0 0 10px rgba(20, 184, 166, 0.4);
+        }
+
+        .quiz-container {
+            background: var(--color-surface);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(15, 118, 110, 0.12), 0 0 1px rgba(15, 118, 110, 0.1);
+            margin-bottom: 20px;
+            animation: fadeInUp 0.6s ease-out;
+            backdrop-filter: blur(10px);
+        }
+
+        .news-item {
+            margin-bottom: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(15, 118, 110, 0.03) 0%, rgba(20, 184, 166, 0.02) 100%);
+            border-radius: 16px;
+            border-left: 5px solid var(--color-primary);
+            border-top-right-radius: 4px;
+            border-bottom-right-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .news-item:hover {
+            box-shadow: 0 10px 30px rgba(15, 118, 110, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .news-text {
+            font-size: 20px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: var(--color-text);
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .answer-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .btn-answer {
+            padding: 16px 20px;
+            border: 2.5px solid var(--color-border);
+            background: var(--color-surface);
+            color: var(--color-text);
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-answer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.3s ease;
+        }
+
+        .btn-answer:hover:not(:disabled) {
+            border-color: var(--color-primary);
+            background: rgba(15, 118, 110, 0.08);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(15, 118, 110, 0.15);
+        }
+
+        .btn-answer.selected {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+            box-shadow: 0 8px 24px rgba(15, 118, 110, 0.3);
+        }
+
+        .btn-answer.correct {
+            background: linear-gradient(135deg, var(--color-success) 0%, #059669 100%);
+            color: white;
+            border-color: var(--color-success);
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+            animation: pulse 0.5s ease-out;
+        }
+
+        .btn-answer.incorrect {
+            background: linear-gradient(135deg, var(--color-error) 0%, #dc2626 100%);
+            color: white;
+            border-color: var(--color-error);
+            box-shadow: 0 8px 24px rgba(239, 68, 68, 0.3);
+            animation: shake 0.4s ease-out;
+        }
+
+        .feedback {
+            padding: 18px 22px;
+            border-radius: 12px;
+            margin-top: 20px;
+            display: none;
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.6;
+            border-left: 4px solid;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct-msg {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+            color: #059669;
+            border-left-color: var(--color-success);
+        }
+
+        .feedback.incorrect-msg {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(239, 68, 68, 0.05) 100%);
+            color: #dc2626;
+            border-left-color: var(--color-error);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.92);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .stats-container {
+            background: var(--color-surface);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(15, 118, 110, 0.12), 0 0 1px rgba(15, 118, 110, 0.1);
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 45px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(15, 118, 110, 0.04) 0%, rgba(20, 184, 166, 0.02) 100%);
+            padding: 30px 25px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1.5px solid rgba(15, 118, 110, 0.1);
+            animation: scaleIn 0.5s ease-out backwards;
+        }
+
+        .stat-value {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+        }
+
+        .stat-label {
+            color: var(--color-text-light);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+            box-shadow: 0 8px 20px rgba(15, 118, 110, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(15, 118, 110, 0.4);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .question-counter {
+            background: linear-gradient(135deg, rgba(15, 118, 110, 0.1) 0%, rgba(20, 184, 166, 0.1) 100%);
+            color: var(--color-primary);
+            font-size: 15px;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 10px;
+            letter-spacing: 0.3px;
+        }
+
+        .welcome-section {
+            background: var(--color-surface);
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            animation: fadeInUp 0.6s ease-out;
+            box-shadow: 0 20px 60px rgba(15, 118, 110, 0.12);
+            margin-bottom: 30px;
+        }
+
+        .welcome-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .welcome-title {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--color-text);
+            letter-spacing: -1px;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            color: var(--color-text);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @media (max-width: 768px) {
+            .quiz-container {
+                padding: 30px 20px;
+            }
+            h1 {
+                font-size: 36px;
+            }
+            .answer-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔬 Научная ли это новость?</h1>
+            <p class="subtitle">Определи, являются ли новости научными, псевдонаучными или вызывают сомнения</p>
+        </header>
+
+        <div id="welcomeSection" class="welcome-section">
+            <div class="welcome-icon">🚀</div>
+            <h2 class="welcome-title">Добро пожаловать!</h2>
+            <p>Пройди интерактивный квиз и научись определять научные новости от фейков!</p>
+            
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 40px;">
+                <button class="btn" onclick="startQuiz()">Начать игру</button>
+                <button class="btn btn-secondary" onclick="showGuide()">📚 Справочник</button>
+            </div>
+        </div>
+
+        <div id="quizSection" class="quiz-container hidden">
+            <div class="quiz-header">
+                <div class="question-counter" id="questionCounter">Вопрос 1 из 12</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div id="newsContainer"></div>
+        </div>
+
+        <div id="statsSection" class="stats-container hidden">
+            <h2>📊 Ваша статистика</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="correctCount">0</div>
+                    <div class="stat-label">Правильных ответов</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="accuracyPercent">0%</div>
+                    <div class="stat-label">Точность</div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" onclick="backToWelcome()">← Вернуться на главную</button>
+            </div>
+        </div>
+
+        <div id="guideSection" class="stats-container hidden">
+            <h2>📚 Справочник</h2>
+            <p>Для индексирования в Google используй robots.txt и sitemap.xml</p>
+            <pre>
+User-agent: *
+Allow: /
+Disallow: /admin
+
+Sitemap: https://yourdomain.com/sitemap.xml
+            </pre>
+            <button class="btn" onclick="backToWelcome()">← Назад</button>
+        </div>
+    </div>
+
+    <script>
+        const newsItems = [
+            { text: "Учёные обнаружили, что кофе содержит вещества, способные замедлить процесс старения клеток.", correct: "science" },
+            { text: "5G сети вызывают рак! Учёные предупреждают!", correct: "pseudo" },
+            { text: "CRISPR-технология позволяет исправлять наследственные заболевания в клинических испытаниях.", correct: "science" },
+            { text: "Вода имеет 'память' и может передавать информацию о растворённых веществах.", correct: "pseudo" },
+            { text: "В Марианской впадине обнаружены бактерии, выживающие при экстремальных условиях.", correct: "science" },
+            { text: "Новая 'энергетическая чакра' восстанавливает энергию без питания и сна.", correct: "pseudo" },
+            { text: "NASA опубликовало доклад о климате, основанный на анализе ледяных кернов.", correct: "science" },
+            { text: "Медитация развивает телепатические способности.", correct: "pseudo" },
+            { text: "AlphaFold прогнозирует белковые структуры с точностью более 90%.", correct: "science" },
+            { text: "Все болезни вызваны 'токсинами', лечатся чудо-биодобавкой.", correct: "pseudo" },
+            { text: "Конференция выявила связь генетической мутации с риском сердечных болезней (требует подтверждения).", correct: "doubt" },
+            { text: "NASA скрывает контакт с инопланетной цивилизацией 70 лет.", correct: "pseudo" }
+        ];
+
+        let currentQuestion = 0;
+        let stats = { correct: 0 };
+
+        function startQuiz() {
+            document.getElementById('welcomeSection').classList.add('hidden');
+            document.getElementById('quizSection').classList.remove('hidden');
+            currentQuestion = 0;
+            stats = { correct: 0 };
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            if (currentQuestion >= newsItems.length) {
+                showStats();
+                return;
+            }
+            const item = newsItems[currentQuestion];
+            document.getElementById('newsContainer').innerHTML = `
+                <div class="news-item">
+                    <div class="news-text">"${item.text}"</div>
+                    <div class="answer-buttons">
+                        <button class="btn-answer" onclick="answerQuestion('science')">✓ Научная</button>
+                        <button class="btn-answer" onclick="answerQuestion('doubt')">? Сомневаюсь</button>
+                        <button class="btn-answer" onclick="answerQuestion('pseudo')">✗ Псевдонаучная</button>
+                    </div>
+                    <div class="feedback" id="feedback"></div>
+                </div>
+            `;
+            updateProgress();
+            updateCounter();
+        }
+
+        function answerQuestion(answer) {
+            const item = newsItems[currentQuestion];
+            const isCorrect = answer === item.correct;
+            if (isCorrect) stats.correct++;
+
+            const feedback = document.getElementById('feedback');
+            feedback.classList.add('show');
+            feedback.innerHTML = isCorrect ? '✓ Правильно!' : '✗ Неправильно';
+            feedback.classList.add(isCorrect ? 'correct-msg' : 'incorrect-msg');
+
+            document.querySelectorAll('.btn-answer').forEach(btn => btn.disabled = true);
+
+            setTimeout(() => {
+                currentQuestion++;
+                displayQuestion();
+            }, 2000);
+        }
+
+        function updateProgress() {
+            const percentage = ((currentQuestion + 1) / newsItems.length) * 100;
+            document.getElementById('progressFill').style.width = percentage + '%';
+        }
+
+        function updateCounter() {
+            document.getElementById('questionCounter').textContent = `Вопрос ${currentQuestion + 1} из ${newsItems.length}`;
+        }
+
+        function showStats() {
+            document.getElementById('quizSection').classList.add('hidden');
+            document.getElementById('statsSection').classList.remove('hidden');
+            const accuracy = Math.round((stats.correct / newsItems.length) * 100);
+            document.getElementById('correctCount').textContent = stats.correct;
+            document.getElementById('accuracyPercent').textContent = accuracy + '%';
+        }
+
+        function backToWelcome() {
+            document.getElementById('welcomeSection').classList.remove('hidden');
+            document.getElementById('quizSection').classList.add('hidden');
+            document.getElementById('statsSection').classList.add('hidden');
+            document.getElementById('guideSection').classList.add('hidden');
+        }
+
+        function showGuide() {
+            document.getElementById('welcomeSection').classList.add('hidden');
+            document.getElementById('guideSection').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
